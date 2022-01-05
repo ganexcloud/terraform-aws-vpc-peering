@@ -15,6 +15,7 @@ resource "aws_vpc_peering_connection_options" "requester" {
   }
   count                     = length(keys(var.requester_options)) > 0 ? 1 : 0
   vpc_peering_connection_id = aws_vpc_peering_connection.connection.id
+  tags                      = var.requester_tags
 }
 
 resource "aws_route" "requester_ipv4" {
@@ -22,6 +23,7 @@ resource "aws_route" "requester_ipv4" {
   destination_cidr_block    = var.accepter_cidr_block
   route_table_id            = local.requester_route_table_ids[count.index]
   vpc_peering_connection_id = aws_vpc_peering_connection.connection.id
+  tags                      = var.requester_tags
 }
 
 resource "aws_route" "requester_ipv6" {
@@ -29,4 +31,5 @@ resource "aws_route" "requester_ipv6" {
   destination_ipv6_cidr_block = var.accepter_ipv6_cidr_block
   route_table_id              = local.requester_route_table_ids[count.index]
   vpc_peering_connection_id   = aws_vpc_peering_connection.connection.id
+  tags                        = var.requester_tags
 }

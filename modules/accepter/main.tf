@@ -12,6 +12,7 @@ resource "aws_vpc_peering_connection_options" "accepter" {
   }
   count                     = length(keys(var.accepter_options)) > 0 ? 1 : 0
   vpc_peering_connection_id = var.vpc_peering_connection_id
+  tags                      = var.accepter_tags
 }
 
 resource "aws_route" "accepter_ipv4" {
@@ -19,6 +20,7 @@ resource "aws_route" "accepter_ipv4" {
   destination_cidr_block    = var.requester_cidr_block
   route_table_id            = local.accepter_route_table_ids[count.index]
   vpc_peering_connection_id = var.vpc_peering_connection_id
+  tags                      = var.accepter_tags
 }
 
 resource "aws_route" "accepter_ipv6" {
@@ -26,4 +28,5 @@ resource "aws_route" "accepter_ipv6" {
   destination_ipv6_cidr_block = var.requester_ipv6_cidr_block
   route_table_id              = local.accepter_route_table_ids[count.index]
   vpc_peering_connection_id   = var.vpc_peering_connection_id
+  tags                        = var.accepter_tags
 }
