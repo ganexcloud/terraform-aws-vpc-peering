@@ -8,7 +8,7 @@ resource "aws_vpc_peering_connection" "connection" {
 }
 
 resource "aws_vpc_peering_connection_options" "requester" {
-  accepter {
+  requester {
     allow_classic_link_to_remote_vpc = lookup(var.requester_options, "allow_classic_link_to_remote_vpc", false)
     allow_remote_vpc_dns_resolution  = lookup(var.requester_options, "allow_remote_vpc_dns_resolution", false)
     allow_vpc_to_remote_classic_link = lookup(var.requester_options, "allow_vpc_to_remote_classic_link", false)
