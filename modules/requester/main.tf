@@ -18,7 +18,7 @@ resource "aws_vpc_peering_connection_options" "requester" {
 }
 
 resource "aws_route" "requester_ipv4" {
-  count                     = local.requester_route_table_ids_count
+  count                     = var.create_ipv4_routes ? local.requester_route_table_ids_count : 0
   destination_cidr_block    = var.accepter_cidr_block
   route_table_id            = local.requester_route_table_ids[count.index]
   vpc_peering_connection_id = aws_vpc_peering_connection.connection.id

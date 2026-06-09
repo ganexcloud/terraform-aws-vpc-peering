@@ -49,6 +49,12 @@ variable "requester_vpc_id" {
   type        = string
 }
 
+variable "create_ipv4_routes" {
+  default     = true
+  description = "(Optional) - Creates ipv4 routes in addition to the standard ipv4 routes"
+  type        = bool
+}
+
 variable "create_ipv6_routes" {
   default     = false
   description = "(Optional) - Creates ipv6 routes in addition to the standard ipv4 routes"

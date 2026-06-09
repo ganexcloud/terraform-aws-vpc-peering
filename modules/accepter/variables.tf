@@ -27,6 +27,12 @@ variable "create_ipv6_routes" {
   type        = bool
 }
 
+variable "create_ipv4_routes" {
+  default     = true
+  description = "(Optional) - Creates ipv4 routes"
+  type        = bool
+}
+
 variable "vpc_peering_connection_id" {
   description = "(Required) - The ID of the VPC Peering Connection."
   type        = string
@@ -37,8 +43,14 @@ variable "requester_cidr_block" {
   type        = string
 }
 
+variable "requester_ipv4_cidr_block" {
+  default     = "true"
+  description = "(Optional) - The requester IPV4 cidr_block to create routes"
+  type        = string
+}
+
 variable "requester_ipv6_cidr_block" {
-  default     = ""
+  default     = "false"
   description = "(Optional) - The requester IPV6  cidr_block to create routes"
   type        = string
 }
